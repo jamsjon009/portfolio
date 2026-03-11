@@ -20,19 +20,19 @@ const App = () => {
 
   const slides = [
     {
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800",
-      greeting: "Hello, I'm Alex",
+      image: "/images/AshikurRahman.png",
+      greeting: "Hello, I'm Ashik",
       title: "Python Developer & Next.js Architect",
       description: "I specialize in building high-performance backends and sleek, modern frontends. With over 5 years of experience, I turn complex logic into elegant digital solutions."
     },
     {
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800",
+      image: "/images/jony.jpg",
       greeting: "My Philosophy",
       title: "Clean Code, Better Experience",
       description: "I believe that software should not only work perfectly but also feel intuitive. I bridge the gap between robust Python engineering and user-centric design."
     },
     {
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=800",
+      image: "/images/AshikurRahman.jpg",
       greeting: "Let's Collaborate",
       title: "Your Vision, My Execution",
       description: "Whether it's a scalable FastAPI microservice or a breathtaking Next.js interface, I'm here to bring your most ambitious ideas to life."
@@ -168,6 +168,15 @@ const App = () => {
     </div>
   );
 
+  const downloadCV = () => {
+    const link = document.createElement("a");
+    link.href = "/images/ARresume-backend.pdf";
+    link.download = "ARresume-backend.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="min-h-screen bg-[#020203] text-white selection:bg-purple-500/30 overflow-x-hidden">
       {/* Background Ambience */}
@@ -237,7 +246,7 @@ const App = () => {
                   <button onClick={() => scrollTo('projects')} className="bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-gray-200 transition-all flex items-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.15)]">
                     View Portfolio <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </button>
-                  <button onClick={() => scrollTo('contact')} className="bg-white/5 backdrop-blur-md border border-white/10 px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
+                  <button onClick={downloadCV} className="bg-white/5 backdrop-blur-md border border-white/10 px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
                     Download CV
                   </button>
                 </div>
@@ -487,7 +496,7 @@ const App = () => {
           </div>
 
           <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500 font-medium">
-            <p>© 2024 DEV.PY PORTFOLIO. ALL RIGHTS RESERVED.</p>
+            <p>© 2024 AR.DEV PORTFOLIO. ALL RIGHTS RESERVED.</p>
             <div className="flex gap-8">
               <a href="#" className="hover:text-white transition">PRIVACY POLICY</a>
               <a href="#" className="hover:text-white transition">TERMS OF SERVICE</a>
